@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Aplikasi Sederhana</title>
+  <style>
+    /* Bagian CSS: Mengatur tampilan */
+    body { font-family: Arial, sans-serif; max-width: 400px; margin: 40px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+    input { width: 70%; padding: 8px; }
+    button { padding: 8px 12px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    ul { list-style: none; padding: 0; margin-top: 20px; }
+    li { padding: 8px; background: #f4f4f4; margin-bottom: 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- Bagian HTML: Kerangka tampilan -->
+  <h2>Catatan Harian</h2>
+  <input type="text" id="inputTugas" placeholder="Tulis kegiatan...">
+  <button onclick="tambahData()">Simpan</button>
+  <ul id="daftarTugas"></ul>
+
+  <script>
+    // Bagian JavaScript: Logika tombol
+    function tambahData() {
+      const input = document.getElementById('inputTugas');
+      const teks = input.value.trim();
+
+      if (teks !== '') {
+        const list = document.getElementById('daftarTugas');
+        const itemBaru = document.createElement('li');
+        itemBaru.textContent = teks;
+        list.appendChild(itemBaru);
+        input.value = ''; // Mengosongkan kolom input
+      }
+    }
+  </script>
+
+</body>
+</html>
